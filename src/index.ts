@@ -18,16 +18,7 @@ constructor(nombre:string,apellido:string,telefono:number,correo:string,edad:num
 let L = new usuario('isaac','escobar',909090,'hola@gmail.com',20)
 console.log(L)
 
-/*Codifique un Ejercicio donde se evalué el precio a pagar por un producto, los
-atributos pueden ser a su criterio, tomar en cuenta que se debe de manejar un
-parámetro descuento que seria un porcentaje, el parámetro se debe de enviar en la
-función no debe de inicializarse con el objeto. El método que cree debe de mostrar el
-siguiente mensaje:
-****Cantidad de producto: cantidad*****
-****Precio: $Precio******
-****Descuento: $descuento****
-****Iva: $iva****
-****Total a pagar*******/
+//////////////////
 class producto {
     nombre:string;
     precio: number;
@@ -39,10 +30,21 @@ constructor(nombre:string,precio:number,descuento:number,cantidad:number){
     this.descuento=descuento
     this.cantidad=cantidad
 }
+CalcularTotal():void{
+    let descuentoAplicado = this.precio * this.descuento;
+    let precioConDescuento = this.precio - descuentoAplicado;
+    let iva = precioConDescuento * 0.16;
+    let total = precioConDescuento + iva;
+    console.log(`****Cantidad de producto: ${this.cantidad}*****`);
+    console.log(`****Precio: $${this.precio}******`);
+    console.log(`****Descuento: $${descuentoAplicado}****`);
+    console.log(`****Iva: $${iva}****`);
+    console.log(`****Total a pagar: $${total}*********`);
+}
 
 }
 let T = new producto('camisa',100,0.15,2)
-console.log(T)
+console.log(T.CalcularTotal())
 
 
 //////////////////////

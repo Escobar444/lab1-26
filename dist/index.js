@@ -11,23 +11,29 @@ class usuario {
 }
 let L = new usuario('isaac', 'escobar', 909090, 'hola@gmail.com', 20);
 console.log(L);
-/////
+//////////////////
 class producto {
     constructor(nombre, precio, descuento, cantidad) {
-        this.des = 0.5;
-        this.porc = 1;
         this.nombre = nombre;
         this.precio = precio;
         this.descuento = descuento;
         this.cantidad = cantidad;
     }
+    CalcularTotal() {
+        let descuentoAplicado = this.precio * this.descuento;
+        let precioConDescuento = this.precio - descuentoAplicado;
+        let iva = precioConDescuento * 0.16;
+        let total = precioConDescuento + iva;
+        console.log(`****Cantidad de producto: ${this.cantidad}*****`);
+        console.log(`****Precio: $${this.precio}******`);
+        console.log(`****Descuento: $${descuentoAplicado}****`);
+        console.log(`****Iva: $${iva}****`);
+        console.log(`****Total a pagar: $${total}*********`);
+    }
 }
-/*Codifique un Ejercicio en el cual se pueda verificar la edad de una persona
-utilizando solamente la fecha de nacimiento, y calcular su estado por medio de la
-edad, si es 0 a 2 años = bebe , mayor de 2 a 10 es niño/niña, mayor de 10 a 14 = pre
-adolescente, mayor de 14 a 17 = adolescente, mayor e igual a 18 a 30= joven, mayor de
-30 a 50 = adulto, de 50 en adelante = adulto mayor.
- */
+let T = new producto('camisa', 100, 0.15, 2);
+console.log(T.CalcularTotal());
+//////////////////////
 class persona {
     constructor(nombre, fechaNacimiento) {
         this.nombre = nombre;
